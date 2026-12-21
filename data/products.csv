@@ -1,0 +1,21 @@
+product_id,product_name,category,unit_price_inr,unit_cost_inr
+1,Wireless Mouse,Electronics,1489,1104
+2,Keyboard,Electronics,2960,1856
+3,Monitor,Electronics,6600,3987
+4,Webcam,Electronics,12050,8703
+5,Headphones,Electronics,11830,9197
+6,USB Hub,Electronics,4280,2670
+7,Router,Electronics,6617,4580
+8,Speaker,Electronics,2726,1697
+9,Office Chair,Furniture,15300,10535
+10,Standing Desk,Furniture,5529,3901
+11,Bookshelf,Furniture,16150,11347
+12,Filing Cabinet,Furniture,16967,11977
+13,Desk Lamp,Furniture,14030,8190
+14,Footrest,Furniture,7139,5164
+15,Notebook Pack,Stationery,2386,1715
+16,Gel Pens,Stationery,1746,1258
+17,Whiteboard,Stationery,1650,938
+18,Stapler,Stationery,2155,1426
+19,Planner,Stationery,2215,1445
+20,Marker Set,Stationery,286,163

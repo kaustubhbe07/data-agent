@@ -1,0 +1,24 @@
+[project]
+name = "data-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "kaustubhbe07", email = "kaustubhbe07@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "langchain>=1.7.1",
+    "langchain-google-genai>=4.6.0",
+    "langchain-ollama>=1.2.0",
+    "langgraph>=1.3.5",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+data-agent = "data_agent:main"
+
+[tool.uv]
+package = false
