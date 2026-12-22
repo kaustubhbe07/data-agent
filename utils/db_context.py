@@ -5,6 +5,7 @@
 """
 import os
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -68,7 +69,8 @@ def describe_table(conn, table):
     return "\n".join(lines)
 
 
-def build_context(tables=None):
+@lru_cache(maxsize=16)
+def _build_context_cached(tables: tuple[str, ...] | None = None) -> str:
     url = os.getenv("DATABASE_URL")
     if not url:
         raise RuntimeError("DATABASE_URL is missing. Add it to your .env file.")
@@ -93,6 +95,14 @@ def build_context(tables=None):
         f"SCHEMA\n{schema_text}\n\n"
         f"BUSINESS RULES\n{BUSINESS_RULES}"
     )
+
+
+def build_context(tables=None):
+    key = None if tables is None else tuple(tables)
+    return _build_context_cached(key)
+
+
+build_context.cache_clear = _build_context_cached.cache_clear
 
 
 if __name__ == "__main__":
