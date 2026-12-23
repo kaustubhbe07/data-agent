@@ -14,3 +14,14 @@ class isSafeOutput(BaseModel):
         description="Indicates whether the generated SQL query is safe to execute or not."
     )
     reason: str = Field( description="If the query is not safe, provide a brief explanation of why it is unsafe")
+
+class PlotCodeOutput(BaseModel):
+    chart_type: str = Field(
+        description="The chosen chart type (e.g., bar, horizontal_bar, line, grouped_bar, pie, scatter)."
+    )
+    reasoning: str = Field(
+        description="1 to 2 sentences explaining why this chart fits the user question and data."
+    )
+    python_code: str = Field(
+        description="Valid, executable Python plotting code without markdown formatting or backticks."
+    )

@@ -10,3 +10,6 @@ wheels/
 .venv
 
 .env
+
+# Generated plot staging files and chart images
+outputs/

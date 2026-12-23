@@ -7,6 +7,10 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from dotenv import load_dotenv
+
+load_dotenv(ROOT_DIR / ".env")
+
 from typing import Any, Literal
 from utils.llm_pick import pick_llm
 from models.state import SQLAgentState
@@ -16,9 +20,6 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import StateGraph, START, END
 from langchain_core.tracers.langchain import wait_for_all_tracers
-from dotenv import load_dotenv
-
-load_dotenv(ROOT_DIR / ".env")
 
 #---------------------------------------------nodes--------------------------------------------------------------
 def curate_user_question(state: SQLAgentState) -> dict[str, Any]:
