@@ -484,7 +484,8 @@ def plot(
     )
 
 
-def save_mermaid_graph(output_path: Path = ROOT_DIR / "plot_agent_graph.md") -> Path:
+def save_mermaid_graph(output_path: Path = ROOT_DIR / "graphs" / "plot_agent_graph.md") -> Path:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     mermaid = plot_app.get_graph().draw_mermaid()
     output_path.write_text(f"```mermaid\n{mermaid}\n```\n", encoding="utf-8")
     return output_path
